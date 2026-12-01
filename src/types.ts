@@ -109,6 +109,7 @@ export interface ExploreGraphNode {
   label: string;
   type: string;
   type_label: string;
+  category: "Kewajiban" | "Sanksi" | "Hak" | "Larangan" | "Netral";
   level: number;
 }
 

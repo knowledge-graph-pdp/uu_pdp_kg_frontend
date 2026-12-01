@@ -27,7 +27,7 @@ export default function App() {
             </main>
           }
         >
-          <ExplorePage />
+          <ExplorePage onNavigate={setTab} />
         </Suspense>
       )}
       {tab !== "ask" && tab !== "explore" && (
