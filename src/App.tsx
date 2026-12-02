@@ -13,11 +13,24 @@ const TAB_TITLES: Record<Exclude<TabId, "ask" | "explore">, string> = {
 
 export default function App() {
   const [tab, setTab] = useState<TabId>("ask");
+  const [exploreEntityId, setExploreEntityId] = useState<string | null>(null);
+
+  function changeTab(nextTab: TabId) {
+    if (nextTab === "explore") {
+      setExploreEntityId(null);
+    }
+    setTab(nextTab);
+  }
+
+  function openExplore(entityId: string | null) {
+    setExploreEntityId(entityId);
+    setTab("explore");
+  }
 
   return (
     <div className="shell">
-      <TopNav active={tab} onChange={setTab} />
-      {tab === "ask" && <AskPage onNavigate={setTab} />}
+      <TopNav active={tab} onChange={changeTab} />
+      {tab === "ask" && <AskPage onNavigate={setTab} onOpenExplore={openExplore} />}
       {tab === "explore" && (
         <Suspense
           fallback={
@@ -27,7 +40,7 @@ export default function App() {
             </main>
           }
         >
-          <ExplorePage onNavigate={setTab} />
+          <ExplorePage initialEntityId={exploreEntityId} onNavigate={setTab} />
         </Suspense>
       )}
       {tab !== "ask" && tab !== "explore" && (

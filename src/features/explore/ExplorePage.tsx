@@ -13,6 +13,7 @@ const GRAPH_DEPTH = 3;
 type ErrorContext = "search" | "selection";
 
 interface ExplorePageProps {
+  initialEntityId: string | null;
   onNavigate: (tab: TabId) => void;
 }
 
@@ -30,7 +31,7 @@ const FILTERS: Array<{ id: GraphFilter; label: string }> = [
   { id: "Hak", label: "Hak" },
 ];
 
-export default function ExplorePage({ onNavigate }: ExplorePageProps) {
+export default function ExplorePage({ initialEntityId, onNavigate }: ExplorePageProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<ExploreEntity[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export default function ExplorePage({ onNavigate }: ExplorePageProps) {
   const selectionController = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    void loadEntity(DEFAULT_ENTITY);
+    void loadEntity(initialEntityId ?? DEFAULT_ENTITY);
 
     return () => {
       searchController.current?.abort();

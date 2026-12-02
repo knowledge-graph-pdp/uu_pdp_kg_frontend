@@ -10,6 +10,7 @@ import { ErrorCard, LoadingCard, RefusalCard } from "./StateCards";
 
 interface AskPageProps {
   onNavigate: (tab: TabId) => void;
+  onOpenExplore: (entityId: string | null) => void;
 }
 
 type View =
@@ -33,7 +34,7 @@ const TOPIC_QUESTIONS: Record<string, string> = {
   "Penunjukan DPO": "Kapan pengendali data wajib menunjuk pejabat pelindungan data pribadi?",
 };
 
-export default function AskPage({ onNavigate }: AskPageProps) {
+export default function AskPage({ onNavigate, onOpenExplore }: AskPageProps) {
   const [question, setQuestion] = useState("");
   const [lastQuestion, setLastQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
@@ -150,7 +151,13 @@ export default function AskPage({ onNavigate }: AskPageProps) {
 
         {view.kind === "answered" && (
           <div className="answer-grid">
-            <AnswerCard data={view.data} onOpenGraph={() => onNavigate("explore")} />
+            <AnswerCard
+              data={view.data}
+              onOpenGraph={() => {
+                const primaryNode = view.data.graph?.nodes.find((node) => node.level === 0);
+                onOpenExplore(primaryNode?.id ?? null);
+              }}
+            />
             <NormPanel data={view.data} />
           </div>
         )}
