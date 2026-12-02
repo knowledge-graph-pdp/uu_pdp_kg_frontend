@@ -1,8 +1,8 @@
+import { hrefFor } from "../router";
 import type { TabId } from "../types";
 
 interface TopNavProps {
   active: TabId;
-  onChange: (tab: TabId) => void;
 }
 
 const TABS: { id: TabId; label: string }[] = [
@@ -12,35 +12,34 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "query", label: "Query" },
 ];
 
-export default function TopNav({ active, onChange }: TopNavProps) {
+export default function TopNav({ active }: TopNavProps) {
   return (
     <header className="topnav">
-      <div className="brand">
+      <a className="brand" href={hrefFor("ask")}>
         <span className="brand-mark" />
         <div className="brand-text">
           <strong>PDP-Graph</strong>
           <span>UU NO. 27/2022</span>
         </div>
-      </div>
+      </a>
 
       <nav className="tabs" aria-label="Navigasi utama">
         {TABS.map((tab) => (
-          <button
+          <a
             key={tab.id}
-            type="button"
+            href={hrefFor(tab.id)}
             className={tab.id === active ? "tab tab-active" : "tab"}
             aria-current={tab.id === active ? "page" : undefined}
-            onClick={() => onChange(tab.id)}
           >
             {tab.label}
-          </button>
+          </a>
         ))}
       </nav>
 
       <div className="nav-right">
-        <button type="button" className="sync-pill">
-          Sync
-        </button>
+        <a className="sync-pill" href={hrefFor("query")} title="Validasi SHACL dan query SPARQL">
+          SPARQL
+        </a>
         <span className="avatar" />
       </div>
     </header>

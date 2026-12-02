@@ -9,6 +9,7 @@ import {
   VerifiedIcon,
   WarningIcon,
 } from "../../components/icons";
+import { hrefFor, provisionIdFromLabel } from "../../router";
 import type { AskResponse, LegalBasis } from "../../types";
 
 interface AnswerCardProps {
@@ -42,19 +43,27 @@ function Highlighted({ text, highlights }: { text: string; highlights: string[] 
 }
 
 function BasisChip({ item, index }: { item: LegalBasis; index: number }) {
-  if (item.kind === "sanksi") {
-    return (
-      <span className="chip chip-sanction">
+  const id = provisionIdFromLabel(item.label);
+  const content =
+    item.kind === "sanksi" ? (
+      <>
         <WarningIcon />
         {item.label}
-      </span>
+      </>
+    ) : (
+      <>
+        {index % 2 === 0 ? <BookIcon /> : <DocIcon />}
+        {item.label}
+      </>
     );
+  const className = item.kind === "sanksi" ? "chip chip-sanction" : "chip chip-pasal";
+  if (id === null) {
+    return <span className={className}>{content}</span>;
   }
   return (
-    <span className="chip chip-pasal">
-      {index % 2 === 0 ? <BookIcon /> : <DocIcon />}
-      {item.label}
-    </span>
+    <a className={`${className} chip-link`} href={hrefFor("explore", id)} title={`Buka ${item.label} di Explore`}>
+      {content}
+    </a>
   );
 }
 

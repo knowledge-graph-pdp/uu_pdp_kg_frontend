@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 
 import { AskError, askQuestion, isAbort } from "../../api/ask";
 import { BulbIcon, ShieldIcon } from "../../components/icons";
-import type { AskResponse, TabId } from "../../types";
+import { navigate, provisionIdFromLabel } from "../../router";
+import type { AskResponse } from "../../types";
 import AnswerCard from "./AnswerCard";
 import AskBar from "./AskBar";
 import NormPanel from "./NormPanel";
 import { ErrorCard, LoadingCard, RefusalCard } from "./StateCards";
 
 interface AskPageProps {
-  onNavigate: (tab: TabId) => void;
+  initialQuestion: string | null;
 }
 
 type View =
@@ -33,8 +34,18 @@ const TOPIC_QUESTIONS: Record<string, string> = {
   "Penunjukan DPO": "Kapan pengendali data wajib menunjuk pejabat pelindungan data pribadi?",
 };
 
-export default function AskPage({ onNavigate }: AskPageProps) {
-  const [question, setQuestion] = useState("");
+function primaryProvision(data: AskResponse): string | null {
+  for (const basis of data.legal_basis) {
+    const id = provisionIdFromLabel(basis.label);
+    if (id !== null) {
+      return id;
+    }
+  }
+  return null;
+}
+
+export default function AskPage({ initialQuestion }: AskPageProps) {
+  const [question, setQuestion] = useState(initialQuestion ?? "");
   const [lastQuestion, setLastQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -45,6 +56,14 @@ export default function AskPage({ onNavigate }: AskPageProps) {
       controllerRef.current?.abort();
     };
   }, []);
+
+  useEffect(() => {
+    if (initialQuestion !== null && initialQuestion.trim().length >= 3) {
+      setQuestion(initialQuestion);
+      void submit(initialQuestion);
+    }
+    // Hanya dipicu saat pertanyaan dari URL (mis. tombol "Buka di Ask" di Explore) berubah.
+  }, [initialQuestion]);
 
   async function submit(raw: string) {
     const trimmed = raw.trim();
@@ -143,14 +162,14 @@ export default function AskPage({ onNavigate }: AskPageProps) {
         {view.kind === "loading" && <LoadingCard />}
 
         {view.kind === "refused" && (
-          <RefusalCard message={view.message} onEdit={editQuestion} onSearch={() => onNavigate("search")} />
+          <RefusalCard message={view.message} onEdit={editQuestion} onSearch={() => navigate("search", lastQuestion)} />
         )}
 
         {view.kind === "error" && <ErrorCard error={view.error} onRetry={() => void submit(lastQuestion)} />}
 
         {view.kind === "answered" && (
           <div className="answer-grid">
-            <AnswerCard data={view.data} onOpenGraph={() => onNavigate("explore")} />
+            <AnswerCard data={view.data} onOpenGraph={() => navigate("explore", primaryProvision(view.data))} />
             <NormPanel data={view.data} />
           </div>
         )}
