@@ -1,26 +1,24 @@
-import { useState } from "react";
-
 import TopNav from "./components/TopNav";
 import AskPage from "./features/ask/AskPage";
-import type { TabId } from "./types";
+import SearchPage from "./features/search/SearchPage";
+import { useRoute } from "./router";
 
-const TAB_TITLES: Record<Exclude<TabId, "ask">, string> = {
-  search: "Search",
+const PLACEHOLDER_TITLES = {
   explore: "Explore",
   query: "Query",
-};
+} as const;
 
 export default function App() {
-  const [tab, setTab] = useState<TabId>("ask");
+  const route = useRoute();
 
   return (
     <div className="shell">
-      <TopNav active={tab} onChange={setTab} />
-      {tab === "ask" ? (
-        <AskPage onNavigate={setTab} />
-      ) : (
+      <TopNav active={route.tab} />
+      {route.tab === "ask" && <AskPage />}
+      {route.tab === "search" && <SearchPage key={route.param ?? ""} initialQuery={route.param} />}
+      {(route.tab === "explore" || route.tab === "query") && (
         <main className="placeholder-page">
-          <h1>{TAB_TITLES[tab]}</h1>
+          <h1>{PLACEHOLDER_TITLES[route.tab]}</h1>
           <p>Halaman ini belum tersedia.</p>
         </main>
       )}

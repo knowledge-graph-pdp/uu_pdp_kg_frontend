@@ -58,3 +58,42 @@ export interface AskResponse {
   adjustment_note: string | null;
   quick_action: QuickAction | null;
 }
+
+// ---------------------------------------------------------------- search
+
+export type NormType = "Kewajiban" | "Hak" | "Larangan" | "Sanksi";
+
+export interface SearchHit {
+  id: string;
+  label: string;
+  kind: ProvisionKind;
+  number: number;
+  bab: string | null;
+  summary: string;
+  norm_types: string[];
+  actors: string[];
+  deadline: string | null;
+  score: number | null;
+}
+
+export interface SearchResponse {
+  query: string;
+  filters: { actor: string | null; norm_type: NormType | null; bab: string | null };
+  sparql: string;
+  total: number;
+  results: SearchHit[];
+}
+
+export interface FacetOption {
+  id: string;
+  label: string;
+  count: number;
+}
+
+export interface SearchFacets {
+  actors: FacetOption[];
+  norm_types: FacetOption[];
+  babs: FacetOption[];
+}
+
+export type ProvisionKind = "pasal" | "ayat" | "huruf";

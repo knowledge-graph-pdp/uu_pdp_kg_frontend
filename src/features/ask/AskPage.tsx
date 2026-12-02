@@ -2,15 +2,12 @@ import { useEffect, useRef, useState } from "react";
 
 import { AskError, askQuestion, isAbort } from "../../api/ask";
 import { BulbIcon, ShieldIcon } from "../../components/icons";
-import type { AskResponse, TabId } from "../../types";
+import { navigate } from "../../router";
+import type { AskResponse } from "../../types";
 import AnswerCard from "./AnswerCard";
 import AskBar from "./AskBar";
 import NormPanel from "./NormPanel";
 import { ErrorCard, LoadingCard, RefusalCard } from "./StateCards";
-
-interface AskPageProps {
-  onNavigate: (tab: TabId) => void;
-}
 
 type View =
   | { kind: "idle" }
@@ -33,7 +30,7 @@ const TOPIC_QUESTIONS: Record<string, string> = {
   "Penunjukan DPO": "Kapan pengendali data wajib menunjuk pejabat pelindungan data pribadi?",
 };
 
-export default function AskPage({ onNavigate }: AskPageProps) {
+export default function AskPage() {
   const [question, setQuestion] = useState("");
   const [lastQuestion, setLastQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
@@ -143,14 +140,14 @@ export default function AskPage({ onNavigate }: AskPageProps) {
         {view.kind === "loading" && <LoadingCard />}
 
         {view.kind === "refused" && (
-          <RefusalCard message={view.message} onEdit={editQuestion} onSearch={() => onNavigate("search")} />
+          <RefusalCard message={view.message} onEdit={editQuestion} onSearch={() => navigate("search", lastQuestion)} />
         )}
 
         {view.kind === "error" && <ErrorCard error={view.error} onRetry={() => void submit(lastQuestion)} />}
 
         {view.kind === "answered" && (
           <div className="answer-grid">
-            <AnswerCard data={view.data} onOpenGraph={() => onNavigate("explore")} />
+            <AnswerCard data={view.data} onOpenGraph={() => navigate("explore")} />
             <NormPanel data={view.data} />
           </div>
         )}
