@@ -13,7 +13,11 @@ RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine3.24 AS runtime
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Entrypoint nginx merender template ini ke /etc/nginx/conf.d/default.conf;
+# hanya variabel yang terdefinisi (BACKEND_URL) yang disubstitusi.
+ENV BACKEND_URL=http://host.docker.internal:8000
+
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 

@@ -1,0 +1,46 @@
+# Menjalankan aplikasi lengkap (frontend + backend) di balik satu URL untuk demo.
+# Butuh repo backend di folder sebelah: ../uu_pdp_kg_backend
+#
+#   docker compose -f docker-compose.full.yml up --build -d
+#   buka http://<host>:${PORT:-3000}
+#
+# Kunci LLM (opsional) dibaca dari ../uu_pdp_kg_backend/.env.
+services:
+  backend:
+    build:
+      context: ../uu_pdp_kg_backend
+      dockerfile: Dockerfile
+    env_file:
+      - path: ../uu_pdp_kg_backend/.env
+        required: false
+    environment:
+      # Frontend dan API berada di origin yang sama, jadi CORS tidak perlu dibuka.
+      CORS_ORIGINS: "[]"
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "scripts/healthcheck.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "${PORT:-3000}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
