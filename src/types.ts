@@ -97,3 +97,80 @@ export interface SearchFacets {
 }
 
 export type ProvisionKind = "pasal" | "ayat" | "huruf";
+
+// ---------------------------------------------------------------- explore
+
+export interface ExploreEntity {
+  id: string;
+  label: string;
+  type: string;
+  type_label: string;
+  summary: string | null;
+  verified: boolean | null;
+}
+
+export interface ExploreSearchResponse {
+  query: string;
+  results: ExploreEntity[];
+}
+
+export interface ExploreLink {
+  entity: ExploreEntity;
+  predicate: string;
+  predicate_label: string;
+  direction: "in" | "out";
+}
+
+export interface ExploreTriple {
+  subject: string;
+  predicate: string;
+  object: string;
+  subject_label: string;
+  predicate_label: string;
+  object_label: string;
+}
+
+export interface ExploreMention {
+  id: string;
+  concept: ExploreEntity;
+  provision: ExploreEntity;
+  occurrences: number;
+}
+
+export interface ExploreEntityDetail {
+  entity: ExploreEntity;
+  outgoing: ExploreLink[];
+  incoming: ExploreLink[];
+  mentions: ExploreMention[];
+  triples: ExploreTriple[];
+}
+
+export interface ExploreGraphNode {
+  id: string;
+  label: string;
+  type: string;
+  type_label: string;
+  category: "Kewajiban" | "Sanksi" | "Hak" | "Larangan" | "Netral";
+  level: number;
+}
+
+export interface ExploreGraphEdge {
+  source: string;
+  target: string;
+  predicate: string;
+  label: string;
+}
+
+export interface ExploreGraphTriple {
+  subject: string;
+  predicate: string;
+  object: string;
+}
+
+export interface ExploreGraph {
+  center: string;
+  depth: number;
+  nodes: ExploreGraphNode[];
+  edges: ExploreGraphEdge[];
+  triples: ExploreGraphTriple[];
+}

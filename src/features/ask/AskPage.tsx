@@ -147,7 +147,13 @@ export default function AskPage() {
 
         {view.kind === "answered" && (
           <div className="answer-grid">
-            <AnswerCard data={view.data} onOpenGraph={() => navigate("explore")} />
+            <AnswerCard
+              data={view.data}
+              onOpenGraph={() => {
+                const primaryNode = view.data.graph?.nodes.find((node) => node.level === 0);
+                navigate("explore", primaryNode?.id);
+              }}
+            />
             <NormPanel data={view.data} />
           </div>
         )}
