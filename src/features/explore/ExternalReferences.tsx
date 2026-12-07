@@ -21,6 +21,16 @@ function retrievalDate(value: string): string {
   }).format(date);
 }
 
+function mappingLabel(relation: string): string {
+  if (relation === "http://www.w3.org/2004/02/skos/core#closeMatch" || relation === "skos:closeMatch") {
+    return "Konsep sepadan (closeMatch)";
+  }
+  if (relation === "http://www.w3.org/2004/02/skos/core#relatedMatch" || relation === "skos:relatedMatch") {
+    return "Konsep terkait (relatedMatch)";
+  }
+  return relation;
+}
+
 export default function ExternalReferences({ detail }: { detail: ExploreEntityDetail }) {
   const references = detail.external_references ?? [];
   if (references.length === 0 && detail.entity.type !== "Concept" && detail.entity.type_label !== "Konsep") {
@@ -46,7 +56,7 @@ export default function ExternalReferences({ detail }: { detail: ExploreEntityDe
                 {reference.description && <p>{reference.description}</p>}
                 {reference.aliases.length > 0 && <p>Alias: {reference.aliases.join(", ")}</p>}
                 <dl>
-                  <div><dt>Jenis pemetaan</dt><dd>{reference.mapping_relation}</dd></div>
+                  <div><dt>Jenis pemetaan</dt><dd title={reference.mapping_relation}>{mappingLabel(reference.mapping_relation)}</dd></div>
                   <div><dt>Alasan pemetaan</dt><dd>{reference.mapping_reason}</dd></div>
                   <div><dt>Diambil pada</dt><dd>{retrievalDate(reference.retrieved_at)}</dd></div>
                 </dl>
