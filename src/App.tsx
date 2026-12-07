@@ -5,6 +5,8 @@ import AskPage from "./features/ask/AskPage";
 import SearchPage from "./features/search/SearchPage";
 import { navigate, useRoute } from "./router";
 
+const QueryPage = lazy(() => import("./features/query/QueryPage"));
+
 const ExplorePage = lazy(() => import("./features/explore/ExplorePage"));
 
 export default function App() {
@@ -32,10 +34,7 @@ export default function App() {
         </Suspense>
       )}
       {route.tab === "query" && (
-        <main className="placeholder-page">
-          <h1>Query</h1>
-          <p>Halaman ini belum tersedia.</p>
-        </main>
+        <Suspense fallback={<main className="feature-loading">Memuat Query...</main>}><QueryPage /></Suspense>
       )}
     </div>
   );

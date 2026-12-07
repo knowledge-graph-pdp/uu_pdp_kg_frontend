@@ -39,7 +39,7 @@ function detailMessage(body: unknown): string | null {
   return null;
 }
 
-async function request<T>(
+export async function request<T>(
   path: string,
   init: RequestInit & { signal: AbortSignal },
   timeoutMs = DEFAULT_TIMEOUT_MS,
@@ -80,7 +80,7 @@ async function request<T>(
     if (response.status === 404) {
       throw new ApiError("notfound", message ?? "Data tidak ditemukan.", detail, 404);
     }
-    if (response.status === 400 || response.status === 422) {
+    if (response.status === 400 || response.status === 422 || response.status === 429) {
       throw new ApiError("invalid", message ?? "Permintaan tidak valid.", detail, response.status);
     }
     if (response.status === 504) {
