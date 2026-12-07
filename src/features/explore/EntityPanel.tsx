@@ -1,4 +1,5 @@
 import type { ExploreEntityDetail, ExploreLink, ExploreMention, TabId } from "../../types";
+import ExternalReferences from "./ExternalReferences";
 
 interface EntityPanelProps {
   detail: ExploreEntityDetail | null;
@@ -177,6 +178,7 @@ export default function EntityPanel({
 
         <RelationList incoming={incoming} outgoing={outgoing} onSelect={onSelect} />
         <RelatedConcepts mentions={mentions} selectedId={entity.id} onSelect={onSelect} />
+        <ExternalReferences detail={detail} />
 
         <details className="explore-triple-section">
           <summary>Triple sumber <span>{triples.length}</span></summary>
