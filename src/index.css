@@ -1422,6 +1422,7 @@ p {
 
 .explore-summary-section h3,
 .explore-link-section h3,
+.explore-external-section h3,
 .explore-mention-section h3 {
   font-size: 9px;
   font-weight: 600;
@@ -1439,10 +1440,83 @@ p {
 
 .explore-link-section,
 .explore-mention-section,
+.explore-external-section,
 .explore-triple-section {
   padding-top: 18px;
   margin-top: 18px;
   border-top: 1px solid #e9e5e2;
+}
+
+.explore-external-section {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #4b4744;
+}
+
+.explore-external-section h3 {
+  color: #625b57;
+}
+
+.explore-external-context {
+  margin-top: 10px;
+}
+
+.explore-external-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.explore-external-list > li {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e9e5e2;
+  border-radius: 8px;
+  background: #f7f5f3;
+}
+
+.explore-external-list h4 {
+  margin: 0;
+  font-size: 13px;
+  color: #2c2825;
+}
+
+.explore-external-list p,
+.explore-external-list dl {
+  margin: 8px 0 0;
+}
+
+.explore-external-list dl > div + div {
+  margin-top: 8px;
+}
+
+.explore-external-list dt {
+  font-weight: 600;
+}
+
+.explore-external-list dd {
+  margin: 0;
+}
+
+.explore-external-list a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #85401b;
+}
+
+.explore-external-list a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 .explore-link-list {

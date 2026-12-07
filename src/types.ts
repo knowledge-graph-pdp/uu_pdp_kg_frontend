@@ -137,12 +137,24 @@ export interface ExploreMention {
   occurrences: number;
 }
 
+export interface ExploreExternalReference {
+  uri: string;
+  label: string;
+  description: string | null;
+  aliases: string[];
+  mapping_relation: string;
+  mapping_reason: string;
+  retrieved_at: string;
+  source_url: string;
+}
+
 export interface ExploreEntityDetail {
   entity: ExploreEntity;
   outgoing: ExploreLink[];
   incoming: ExploreLink[];
   mentions: ExploreMention[];
   triples: ExploreTriple[];
+  external_references?: ExploreExternalReference[];
 }
 
 export interface ExploreGraphNode {
