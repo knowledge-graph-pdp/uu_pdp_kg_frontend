@@ -15,7 +15,7 @@ export default function App() {
   return (
     <div className="shell">
       <TopNav active={route.tab} />
-      {route.tab === "ask" && <AskPage />}
+      {route.tab === "ask" && <AskPage key={route.param ?? ""} initialQuestion={route.param} />}
       {route.tab === "search" && <SearchPage key={route.param ?? ""} initialQuery={route.param} />}
       {route.tab === "explore" && (
         <Suspense
@@ -27,7 +27,6 @@ export default function App() {
           }
         >
           <ExplorePage
-            key={route.param ?? ""}
             initialEntityId={route.param}
             onNavigate={navigate}
           />

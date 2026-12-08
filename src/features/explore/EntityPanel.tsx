@@ -1,11 +1,12 @@
 import type { ExploreEntityDetail, ExploreLink, ExploreMention, TabId } from "../../types";
+import { askQuestionFor, searchQueryFor } from "./entityActions";
 import ExternalReferences from "./ExternalReferences";
 
 interface EntityPanelProps {
   detail: ExploreEntityDetail | null;
   loading: boolean;
   onClose: () => void;
-  onNavigate: (tab: TabId) => void;
+  onNavigate: (tab: TabId, param?: string | null) => void;
   onSelect: (entityId: string) => void;
 }
 
@@ -146,6 +147,7 @@ export default function EntityPanel({
 
   const { entity, outgoing, incoming, mentions, triples } = detail;
   const category = normLabel(detail);
+  const question = askQuestionFor(entity);
 
   return (
     <aside className="explore-detail">
@@ -195,12 +197,19 @@ export default function EntityPanel({
       </div>
 
       <footer className="explore-detail-actions">
-        <button type="button" className="btn-primary" onClick={() => onNavigate("search")}>
+        <button type="button" className="btn-primary" onClick={() => onNavigate("search", searchQueryFor(entity))}>
           Buka di Search
         </button>
-        <button type="button" className="btn-secondary" onClick={() => onNavigate("ask")}>
-          Tanya AI
-        </button>
+        {question !== null && (
+          <button
+            type="button"
+            className="btn-secondary"
+            title={question}
+            onClick={() => onNavigate("ask", question)}
+          >
+            Tanya AI
+          </button>
+        )}
       </footer>
     </aside>
   );

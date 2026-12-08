@@ -30,14 +30,21 @@ const TOPIC_QUESTIONS: Record<string, string> = {
   "Penunjukan DPO": "Kapan pengendali data wajib menunjuk pejabat pelindungan data pribadi?",
 };
 
-export default function AskPage() {
-  const [question, setQuestion] = useState("");
+interface AskPageProps {
+  initialQuestion?: string | null;
+}
+
+export default function AskPage({ initialQuestion = null }: AskPageProps) {
+  const [question, setQuestion] = useState(initialQuestion ?? "");
   const [lastQuestion, setLastQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
   const inputRef = useRef<HTMLInputElement | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    if (initialQuestion !== null && initialQuestion.trim().length >= 3) {
+      void submit(initialQuestion);
+    }
     return () => {
       controllerRef.current?.abort();
     };

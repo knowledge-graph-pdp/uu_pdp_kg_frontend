@@ -164,6 +164,8 @@ export interface ExploreGraphNode {
   type_label: string;
   category: "Kewajiban" | "Sanksi" | "Hak" | "Larangan" | "Netral";
   level: number;
+  /** Directly related entities this graph does not show (0 when older APIs omit it). */
+  hidden?: number;
 }
 
 export interface ExploreGraphEdge {
@@ -182,6 +184,8 @@ export interface ExploreGraphTriple {
 export interface ExploreGraph {
   center: string;
   depth: number;
+  /** Entities left out because of the graph size limit. */
+  truncated?: number;
   nodes: ExploreGraphNode[];
   edges: ExploreGraphEdge[];
   triples: ExploreGraphTriple[];

@@ -22,6 +22,17 @@ export function hrefFor(tab: TabId, param?: string | null): string {
   return param ? `#/${tab}/${encodeURIComponent(param)}` : `#/${tab}`;
 }
 
+const REPLACE_EVENT = "pdp:routereplace";
+
+/** Change the address without a history entry or scroll jump, and tell useRoute about it. */
+export function replaceRoute(tab: TabId, param?: string | null): void {
+  const next = hrefFor(tab, param);
+  if (window.location.hash !== next) {
+    window.history.replaceState(null, "", next);
+    window.dispatchEvent(new Event(REPLACE_EVENT));
+  }
+}
+
 export function navigate(tab: TabId, param?: string | null): void {
   const next = hrefFor(tab, param);
   if (window.location.hash !== next) {
@@ -48,8 +59,13 @@ export function useRoute(): Route {
       setRoute(parseHash(window.location.hash));
       window.scrollTo({ top: 0 });
     };
+    const onReplace = () => setRoute(parseHash(window.location.hash));
     window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+    window.addEventListener(REPLACE_EVENT, onReplace);
+    return () => {
+      window.removeEventListener("hashchange", onChange);
+      window.removeEventListener(REPLACE_EVENT, onReplace);
+    };
   }, []);
   return route;
 }
