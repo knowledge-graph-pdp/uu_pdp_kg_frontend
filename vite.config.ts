@@ -4,7 +4,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: "0.0.0.0",
+    // true = listen on every interface, IPv4 and IPv6, so http://localhost works in browsers that resolve it to ::1.
+    host: true,
     port: 5173,
     strictPort: true,
     proxy: {
