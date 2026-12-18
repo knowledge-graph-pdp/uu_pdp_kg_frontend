@@ -53,6 +53,10 @@ export interface SourceEvidence {
   source_url: string | null;
   source_document_sha256?: string | null;
   source_page?: number | null;
+  source_pages?: number[];
+  page_scope?: string | null;
+  page_evidence_url?: string | null;
+  page_evidence_sha256?: string | null;
   verified: boolean;
   provenance_status?: string;
 }

@@ -19,3 +19,5 @@ assert.doesNotMatch(render({verification_status:'source_grounded'}),/Rujukan Sah
 assert.match(render({source_evidence:[{id:'x',label:'Pasal 1',source_text:'<script>test</script>',source_url:'javascript:alert(1)',verified:false}]}),/&lt;script&gt;/);
 assert.doesNotMatch(render({source_evidence:[{id:'x',label:'Pasal 1',source_text:'text',source_url:'javascript:alert(1)',verified:false}]}),/href="javascript/);
 console.log('PASS: truthful generation modes, source status, escaped evidence and safe source URLs');
+
+assert.match(render({source_evidence:[{id:'x',label:'Pasal12 ayat2',source_text:'text',source_pages:[6,7],page_scope:'containing_article',page_evidence_url:'https://example.org/source.pdf',verified:false}]}),/Rentang halaman PDF untuk pasal induk: 6–7/);
