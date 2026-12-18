@@ -2792,3 +2792,12 @@ p {
     animation-name: rise-in-panel;
   }
 }
+
+.answer-provenance { margin: 18px 0; padding: 12px 0; border-block: 1px solid var(--line, #ddd); font-size: 14px; line-height: 1.5; }
+.answer-provenance p { margin: 6px 0; }
+.answer-provenance summary { cursor: pointer; padding: 8px 0; }
+.answer-provenance ul { list-style: none; padding: 0; }
+.answer-provenance li { margin: 16px 0; overflow-wrap: anywhere; }
+.answer-provenance h3 { font-size: 15px; }
+.answer-provenance blockquote { margin: 10px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--orange, #ee823b); white-space: pre-wrap; }
+.answer-provenance a { text-decoration: underline; }

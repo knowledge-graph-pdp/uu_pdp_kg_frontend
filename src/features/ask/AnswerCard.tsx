@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import AnswerProvenance from "./AnswerProvenance";
 
 import {
   ArrowRightIcon,
@@ -6,7 +7,6 @@ import {
   ChatIcon,
   DocIcon,
   NetworkIcon,
-  VerifiedIcon,
   WarningIcon,
 } from "../../components/icons";
 import type { AskResponse, LegalBasis } from "../../types";
@@ -74,10 +74,7 @@ export default function AnswerCard({ data, onOpenGraph }: AnswerCardProps) {
         </span>
       </div>
 
-      <p className="verified-tag">
-        <VerifiedIcon />
-        Rujukan Sahih
-      </p>
+      <AnswerProvenance data={data} />
 
       <p className="answer-lead">
         <Highlighted text={answer.lead} highlights={answer.highlights} />

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test:external-references": "node scripts/check-external-references.mjs",
-    "test:graph-layout": "node scripts/check-graph-layout.mjs"
+    "test:graph-layout": "node scripts/check-graph-layout.mjs",
+    "test:answer-provenance": "node scripts/check-answer-provenance.mjs"
   },
   "dependencies": {
     "cytoscape": "3.35.0",

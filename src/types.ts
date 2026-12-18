@@ -46,7 +46,23 @@ export interface QuickAction {
   text: string;
 }
 
+export interface SourceEvidence {
+  id: string;
+  label: string;
+  source_text: string | null;
+  source_url: string | null;
+  source_document_sha256?: string | null;
+  source_page?: number | null;
+  verified: boolean;
+  provenance_status?: string;
+}
 export interface AskResponse {
+  generation_mode?: "llm" | "extractive" | "fallback";
+  fallback_reason?: string | null;
+  context_ids?: string[];
+  cited_ids?: string[];
+  verification_status?: "source_grounded" | "graph_only" | "unverified";
+  source_evidence?: SourceEvidence[];
   status: "answered" | "refused";
   question: string;
   message: string | null;
